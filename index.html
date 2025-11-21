@@ -690,10 +690,25 @@
             <div class="video-container">
                 <!-- Video Thumbnail with looping preview -->
                 <div class="video-thumbnail" id="videoThumbnail">
-                    <video autoplay muted loop preload="auto" id="thumbnailVideo">
-                        <source src="https://your-video-hosting-url.com/VSL-SAAS.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
+                    <div id="wistia_f9brwft0bd" class="wistia_embed" style="height:100%;width:100;">&nbsp;</div>
+                    <script src="https://fast.wistia.com/assets/external/E-v1.js" async></script>
+                    <script>
+                        window._wq = window._wq || [];
+                        _wq.push({ 
+                            id: "f9brwft0bd", 
+                            onReady: function(video) {
+                                video.bind("play", function() {
+                                    // Track video play with Facebook Pixel
+                                    if (typeof fbq !== 'undefined') {
+                                        fbq('track', 'ViewContent', {
+                                            content_name: 'VSL Video',
+                                            content_category: 'Video'
+                                        });
+                                    }
+                                });
+                            }
+                        });
+                    </script>
                     <div class="play-overlay">
                         <div class="play-button"></div>
                     </div>
@@ -701,10 +716,7 @@
                 
                 <!-- Full Video (hidden initially) -->
                 <div class="full-video" id="fullVideo">
-                    <video controls preload="metadata" id="mainVideo">
-                        <source src="https://your-video-hosting-url.com/VSL-SAAS.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
+                    <div id="wistia_f9brwft0bd_main" class="wistia_embed" style="height:100%;width:100;">&nbsp;</div>
                 </div>
             </div>
         </section>
@@ -941,39 +953,60 @@
             videoThumbnail.addEventListener('click', () => {
                 videoThumbnail.classList.add('hidden');
                 fullVideo.classList.add('active');
-                mainVideo.play();
                 
-                // Track VSL video play
-                if (typeof fbq !== 'undefined') {
-                    fbq('track', 'ViewContent', {
-                        content_name: 'VSL Video',
-                        content_category: 'Video'
-                    });
-                }
-            });
-        }
-
-        // Ensure thumbnail video loops properly for first 5 seconds
-        if (thumbnailVideo) {
-            thumbnailVideo.addEventListener('loadedmetadata', () => {
-                // Set the video to start from beginning
-                thumbnailVideo.currentTime = 0;
-            });
-            
-            thumbnailVideo.addEventListener('timeupdate', () => {
-                // Loop back to start after 5 seconds to create continuous preview
-                if (thumbnailVideo.currentTime >= 5) {
-                    thumbnailVideo.currentTime = 0;
-                }
-            });
-
-            // Ensure video starts playing
-            thumbnailVideo.addEventListener('canplay', () => {
-                thumbnailVideo.play().catch(e => {
-                    console.log('Autoplay prevented:', e);
+                // Initialize main Wistia video
+                window._wq = window._wq || [];
+                _wq.push({ 
+                    id: "f9brwft0bd_main", 
+                    onReady: function(video) {
+                        video.play();
+                        
+                        // Track VSL video play
+                        if (typeof fbq !== 'undefined') {
+                            fbq('track', 'ViewContent', {
+                                content_name: 'VSL Video',
+                                content_category: 'Video'
+                            });
+                        }
+                    }
                 });
             });
         }
+
+        // Wistia thumbnail video setup for looping preview
+        window._wq = window._wq || [];
+        _wq.push({ 
+            id: "f9brwft0bd", 
+            options: {
+                autoPlay: true,
+                muted: true,
+                controls: false,
+                playbar: false,
+                smallPlayButton: false,
+                bigPlayButton: false,
+                volumeControl: false,
+                fullscreenButton: false,
+                settingsControl: false
+            },
+            onReady: function(video) {
+                // Loop first 5 seconds for thumbnail preview
+                video.bind("timechange", function(t) {
+                    if (t > 5) {
+                        video.time(0);
+                    }
+                });
+                
+                video.bind("play", function() {
+                    // Track video play with Facebook Pixel
+                    if (typeof fbq !== 'undefined') {
+                        fbq('track', 'ViewContent', {
+                            content_name: 'VSL Video Thumbnail',
+                            content_category: 'Video'
+                        });
+                    }
+                });
+            }
+        });
 
         // YouTube video functionality
         const youtubeVideos = document.querySelectorAll('.youtube-video');
@@ -1013,28 +1046,32 @@
             });
         });
 
-        // Video analytics (optional)
-        if (mainVideo) {
-            mainVideo.addEventListener('play', () => {
-                console.log('Full video started playing');
-                
-                // Pause all YouTube videos when main video plays
-                youtubeVideos.forEach(video => {
-                    const embedIframe = video.querySelector('.youtube-embed iframe');
-                    if (embedIframe && embedIframe.src) {
-                        // Reset iframe to stop YouTube video
-                        embedIframe.src = '';
-                        video.querySelector('.youtube-thumbnail').style.display = 'block';
-                        video.querySelector('.youtube-embed').classList.remove('active');
-                    }
+        // Wistia video analytics and YouTube video management
+        window._wq = window._wq || [];
+        _wq.push({ 
+            id: "f9brwft0bd_main", 
+            onReady: function(video) {
+                video.bind("play", function() {
+                    console.log('Full Wistia video started playing');
+                    
+                    // Pause all YouTube videos when main video plays
+                    youtubeVideos.forEach(video => {
+                        const embedIframe = video.querySelector('.youtube-embed iframe');
+                        if (embedIframe && embedIframe.src) {
+                            // Reset iframe to stop YouTube video
+                            embedIframe.src = '';
+                            video.querySelector('.youtube-thumbnail').style.display = 'block';
+                            video.querySelector('.youtube-embed').classList.remove('active');
+                        }
+                    });
                 });
-            });
-            
-            mainVideo.addEventListener('ended', () => {
-                console.log('Video finished playing');
-                // You could trigger a CTA or scroll to booking here
-            });
-        }
+                
+                video.bind("end", function() {
+                    console.log('Wistia video finished playing');
+                    // You could trigger a CTA or scroll to booking here
+                });
+            }
+        });
 
         // Hide loading message when Calendly loads
         function hideCalendlyLoading() {

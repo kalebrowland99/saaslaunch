@@ -238,6 +238,28 @@
             display: none;
         }
 
+        .video-loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            z-index: 15;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: opacity 0.3s ease;
+        }
+
+        .video-loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
         .calendly-section {
             margin-top: 80px;
             text-align: center;
@@ -694,6 +716,7 @@
                     <script src="https://fast.wistia.com/embed/f9brwft0bd.js" async type="module"></script>
                     <style>wistia-player[media-id='f9brwft0bd']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/f9brwft0bd/swatch'); display: block; filter: blur(5px); padding-top:56.25%; }</style>
                     <wistia-player media-id="f9brwft0bd" seo="false" aspect="1.7777777777777777"></wistia-player>
+                    <div class="video-loading" id="thumbnailVideoLoading">Loading video...</div>
                     <div class="play-overlay">
                         <div class="play-button"></div>
                     </div>
@@ -705,6 +728,7 @@
                     <script src="https://fast.wistia.com/embed/f9brwft0bd.js" async type="module"></script>
                     <style>wistia-player[media-id='f9brwft0bd']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/f9brwft0bd/swatch'); display: block; filter: blur(5px); padding-top:56.25%; }</style>
                     <wistia-player media-id="f9brwft0bd" seo="false" aspect="1.7777777777777777"></wistia-player>
+                    <div class="video-loading" id="fullVideoLoading">Loading video...</div>
                 </div>
             </div>
         </section>
@@ -966,11 +990,34 @@
         // Wistia player setup for thumbnail
         document.addEventListener('DOMContentLoaded', function() {
             const thumbnailPlayer = document.querySelector('#videoThumbnail wistia-player');
+            const thumbnailLoading = document.getElementById('thumbnailVideoLoading');
+            
             if (thumbnailPlayer) {
                 // Set up thumbnail player properties
                 thumbnailPlayer.setAttribute('autoplay', 'true');
                 thumbnailPlayer.setAttribute('muted', 'true');
                 thumbnailPlayer.setAttribute('controls', 'false');
+                
+                // Hide loading message when player is ready
+                const checkPlayerReady = () => {
+                    if (thumbnailPlayer.shadowRoot || thumbnailPlayer.querySelector('iframe')) {
+                        if (thumbnailLoading) {
+                            thumbnailLoading.classList.add('hidden');
+                        }
+                    } else {
+                        setTimeout(checkPlayerReady, 100);
+                    }
+                };
+                
+                // Start checking if player is ready
+                setTimeout(checkPlayerReady, 500);
+                
+                // Also listen for load events
+                thumbnailPlayer.addEventListener('loadeddata', function() {
+                    if (thumbnailLoading) {
+                        thumbnailLoading.classList.add('hidden');
+                    }
+                });
                 
                 // Track video interactions
                 thumbnailPlayer.addEventListener('play', function() {
@@ -1025,9 +1072,34 @@
         // Wistia full video analytics and YouTube video management
         document.addEventListener('DOMContentLoaded', function() {
             const fullVideoPlayer = document.querySelector('#fullVideo wistia-player');
+            const fullVideoLoading = document.getElementById('fullVideoLoading');
+            
             if (fullVideoPlayer) {
+                // Hide loading message when full video player is ready
+                const checkFullPlayerReady = () => {
+                    if (fullVideoPlayer.shadowRoot || fullVideoPlayer.querySelector('iframe')) {
+                        if (fullVideoLoading) {
+                            fullVideoLoading.classList.add('hidden');
+                        }
+                    } else {
+                        setTimeout(checkFullPlayerReady, 100);
+                    }
+                };
+                
+                // Also listen for load events
+                fullVideoPlayer.addEventListener('loadeddata', function() {
+                    if (fullVideoLoading) {
+                        fullVideoLoading.classList.add('hidden');
+                    }
+                });
+                
                 fullVideoPlayer.addEventListener('play', function() {
                     console.log('Full Wistia video started playing');
+                    
+                    // Hide loading message when playing
+                    if (fullVideoLoading) {
+                        fullVideoLoading.classList.add('hidden');
+                    }
                     
                     // Pause all YouTube videos when main video plays
                     youtubeVideos.forEach(video => {
@@ -1045,6 +1117,20 @@
                     console.log('Wistia video finished playing');
                     // You could trigger a CTA or scroll to booking here
                 });
+                
+                // Check if full video player is ready when it becomes visible
+                const fullVideo = document.getElementById('fullVideo');
+                const observer = new MutationObserver(function(mutations) {
+                    mutations.forEach(function(mutation) {
+                        if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+                            if (fullVideo.classList.contains('active')) {
+                                setTimeout(checkFullPlayerReady, 100);
+                            }
+                        }
+                    });
+                });
+                
+                observer.observe(fullVideo, { attributes: true });
             }
         });
 

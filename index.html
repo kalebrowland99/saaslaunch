@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Your $12k+/mo AI SaaS Business</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="SAAS LAUNCH.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzI1NjNlYiIvPgo8cGF0aCBkPSJNMTYgOEwxOSAxNEgxM0wxNiA4WiIgZmlsbD0id2hpdGUiLz4KPHA+dGggZD0iTTE2IDI0TDEzIDE4SDE5TDE2IDI0WiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+">
+    <link rel="apple-touch-icon" sizes="180x180" href="SAAS LAUNCH.svg">
+    
+    <!-- Facebook Pixel Code -->
+    <script>
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '2243367596132382');
+        fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+        src="https://www.facebook.com/tr?id=2243367596132382&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Facebook Pixel Code -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            /* White paper grid background */
+            background-image: 
+                linear-gradient(rgba(0,0,0,.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 0;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 40px 20px;
+        }
+
+        .logo-section {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            padding: 25px 0;
+            text-align: center;
+            margin: 0 calc(-50vw + 50%) 60px calc(-50vw + 50%);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-section img {
+            height: 65px;
+            width: auto;
+            filter: brightness(1.1) contrast(1.1);
+            transition: all 0.3s ease;
+        }
+
+        .logo-section img:hover {
+            filter: brightness(1.2) contrast(1.2);
+            transform: scale(1.02);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2563eb;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        .main-heading {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #1a202c;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            text-align: center;
+        }
+
+        .sub-heading {
+            font-size: 1.3rem;
+            color: #64748b;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .video-section {
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(37, 99, 235, 0.3), 0 15px 35px rgba(37, 99, 235, 0.2);
+            background: #000;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .video-thumbnail {
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .video-thumbnail:hover {
+            transform: scale(1.02);
+        }
+
+        .video-thumbnail .play-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.9), rgba(29, 78, 216, 0.9));
+            border-radius: 8px;
+            width: 100px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 10;
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            animation: pulse 2s infinite, wiggle 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3), 0 0 0 0 rgba(37, 99, 235, 0.7);
+            }
+            70% {
+                box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3), 0 0 0 15px rgba(37, 99, 235, 0);
+            }
+            100% {
+                box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3), 0 0 0 0 rgba(37, 99, 235, 0);
+            }
+        }
+
+        @keyframes wiggle {
+            0%, 100% { 
+                transform: translate(-50%, -50%) rotate(0deg); 
+            }
+            10% { 
+                transform: translate(-50%, -50%) rotate(-3deg); 
+            }
+            20% { 
+                transform: translate(-50%, -50%) rotate(3deg); 
+            }
+            30% { 
+                transform: translate(-50%, -50%) rotate(-3deg); 
+            }
+            40% { 
+                transform: translate(-50%, -50%) rotate(3deg); 
+            }
+            50% { 
+                transform: translate(-50%, -50%) rotate(-2deg); 
+            }
+            60% { 
+                transform: translate(-50%, -50%) rotate(2deg); 
+            }
+            70% { 
+                transform: translate(-50%, -50%) rotate(-1deg); 
+            }
+            80% { 
+                transform: translate(-50%, -50%) rotate(1deg); 
+            }
+            90% { 
+                transform: translate(-50%, -50%) rotate(0deg); 
+            }
+        }
+
+        .video-thumbnail .play-overlay:hover {
+            background: linear-gradient(135deg, rgba(29, 78, 216, 0.95), rgba(37, 99, 235, 0.95));
+            transform: translate(-50%, -50%) scale(1.15);
+            box-shadow: 0 15px 40px rgba(37, 99, 235, 0.4);
+            animation: pulse 2s infinite paused, wiggle 3s ease-in-out infinite paused;
+        }
+
+        .video-thumbnail .play-button {
+            width: 0;
+            height: 0;
+            border-left: 24px solid white;
+            border-top: 14px solid transparent;
+            border-bottom: 14px solid transparent;
+            margin-left: 6px;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+            transition: all 0.3s ease;
+        }
+
+        .video-thumbnail .play-overlay:hover .play-button {
+            border-left: 28px solid white;
+            border-top: 16px solid transparent;
+            border-bottom: 16px solid transparent;
+        }
+
+        .full-video {
+            display: none;
+        }
+
+        .full-video.active {
+            display: block;
+        }
+
+        .video-thumbnail.hidden {
+            display: none;
+        }
+
+        .calendly-section {
+            margin-top: 80px;
+            text-align: center;
+        }
+
+        .calendly-heading {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 20px;
+        }
+
+        .calendly-subtext {
+            font-size: 1.2rem;
+            color: #64748b;
+            margin-bottom: 40px;
+        }
+
+        .calendly-container {
+            margin: 0 auto;
+            max-width: 900px;
+        }
+
+        .calendly-loading {
+            font-size: 0.9rem;
+            color: #64748b;
+            font-style: italic;
+            margin-bottom: 20px;
+            opacity: 1;
+            transition: all 0.5s ease;
+            height: auto;
+        }
+
+        .calendly-loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+            height: 0;
+            margin-bottom: 0;
+            overflow: hidden;
+        }
+
+        .calendly-inline-widget {
+            height: calc(100vh - 200px) !important;
+            min-height: 600px !important;
+            max-height: 800px !important;
+            overflow: hidden !important;
+        }
+
+        .calendly-inline-widget iframe {
+            height: 100% !important;
+            min-height: 600px !important;
+            max-height: 800px !important;
+            border: none !important;
+            overflow: hidden !important;
+            scrollbar-width: none !important;
+            -ms-overflow-style: none !important;
+        }
+
+        .calendly-inline-widget iframe::-webkit-scrollbar {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+
+        /* Force Calendly to expand */
+        .calendly-inline-widget[data-auto-load="false"] {
+            height: calc(100vh - 200px) !important;
+        }
+
+        .youtube-section {
+            margin: 80px 0 60px 0;
+            text-align: center;
+        }
+
+        .youtube-heading {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 20px;
+        }
+
+        .youtube-subtext {
+            font-size: 1.2rem;
+            color: #64748b;
+            margin-bottom: 50px;
+        }
+
+        .youtube-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .youtube-video {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .youtube-video:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .youtube-thumbnail {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .youtube-thumbnail video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .youtube-video:hover .youtube-thumbnail video {
+            transform: scale(1.05);
+        }
+
+        /* Special glow for the YouTube Shorts video */
+        .youtube-video[data-video-id="aE-Jb_lOvug"] {
+            box-shadow: 0 15px 35px rgba(37, 99, 235, 0.3), 0 8px 20px rgba(37, 99, 235, 0.2);
+            border: 1px solid rgba(37, 99, 235, 0.1);
+        }
+
+        .youtube-video[data-video-id="aE-Jb_lOvug"]:hover {
+            box-shadow: 0 20px 45px rgba(37, 99, 235, 0.4), 0 12px 30px rgba(37, 99, 235, 0.3);
+            transform: translateY(-8px);
+        }
+
+        .youtube-play-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, rgba(255, 0, 0, 0.9), rgba(204, 0, 0, 0.9));
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+            box-shadow: 0 8px 25px rgba(255, 0, 0, 0.3);
+        }
+
+        .youtube-play-overlay:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            box-shadow: 0 12px 35px rgba(255, 0, 0, 0.4);
+        }
+
+        .youtube-play-button {
+            width: 0;
+            height: 0;
+            border-left: 18px solid white;
+            border-top: 11px solid transparent;
+            border-bottom: 11px solid transparent;
+            margin-left: 4px;
+        }
+
+        .youtube-embed {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            display: none;
+        }
+
+        .youtube-embed.active {
+            display: block;
+        }
+
+        .youtube-embed iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .youtube-info {
+            padding: 20px;
+            text-align: left;
+        }
+
+        .youtube-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 10px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(37, 99, 235, 0.4);
+        }
+
+        .guarantee-text {
+            font-style: italic;
+            color: #64748b;
+            margin-top: 30px;
+            font-size: 1.1rem;
+        }
+
+        .limited-spots {
+            color: #dc2626;
+            font-weight: 600;
+            margin-top: 15px;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                background-size: 15px 15px;
+            }
+            
+            .container {
+                margin: 0 10px 20px 10px;
+                padding: 0 15px 20px 15px;
+            }
+
+            .logo-section {
+                margin: 0 calc(-50vw + 50%) 50px calc(-50vw + 50%);
+                padding: 15px 0;
+            }
+
+            .logo-section img {
+                height: 45px;
+            }
+            
+            .main-heading {
+                font-size: 2.2rem;
+                line-height: 1.2;
+                margin-bottom: 15px;
+            }
+            
+            .sub-heading {
+                font-size: 1.1rem;
+                margin-bottom: 15px;
+                padding: 0 10px;
+            }
+            
+            .video-section {
+                margin: 20px 0;
+            }
+            
+            .video-container {
+                margin: 0 -15px;
+                border-radius: 15px;
+            }
+            
+            .video-thumbnail .play-overlay {
+                width: 80px;
+                height: 50px;
+            }
+            
+            .video-thumbnail .play-button {
+                border-left: 20px solid white;
+                border-top: 12px solid transparent;
+                border-bottom: 12px solid transparent;
+                margin-left: 4px;
+            }
+            
+            .video-thumbnail .play-overlay:hover .play-button {
+                border-left: 22px solid white;
+                border-top: 13px solid transparent;
+                border-bottom: 13px solid transparent;
+            }
+            
+            .calendly-section {
+                margin-top: 60px;
+            }
+            
+            .calendly-heading {
+                font-size: 1.8rem;
+                margin-bottom: 15px;
+                line-height: 1.3;
+            }
+            
+            .calendly-subtext {
+                font-size: 1rem;
+                margin-bottom: 30px;
+                padding: 0 10px;
+            }
+            
+            .calendly-container {
+                margin: 0 -15px;
+                border-radius: 10px;
+                padding: 15px;
+            }
+            
+            .calendly-inline-widget {
+                min-width: 280px !important;
+                height: 100vh !important;
+            }
+            
+            .guarantee-text {
+                font-size: 1rem;
+                margin-top: 20px;
+                padding: 0 10px;
+            }
+            
+            .limited-spots {
+                font-size: 0.9rem;
+                margin-top: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                margin: 5px;
+                padding: 15px 10px;
+            }
+            
+            .main-heading {
+                font-size: 1.8rem;
+                line-height: 1.1;
+            }
+            
+            .sub-heading {
+                font-size: 1rem;
+            }
+            
+            .video-container {
+                margin: 0 -10px;
+            }
+            
+            .video-thumbnail .play-overlay {
+                width: 70px;
+                height: 45px;
+            }
+            
+            .video-thumbnail .play-button {
+                border-left: 16px solid white;
+                border-top: 10px solid transparent;
+                border-bottom: 10px solid transparent;
+                margin-left: 3px;
+            }
+            
+            .calendly-heading {
+                font-size: 1.5rem;
+            }
+            
+            .calendly-subtext {
+                font-size: 0.95rem;
+            }
+            
+            .calendly-container {
+                margin: 0 -10px;
+                padding: 10px;
+            }
+            
+            .calendly-inline-widget {
+                min-width: 260px !important;
+                height: 100vh !important;
+            }
+
+            .youtube-section {
+                margin: 60px 0 40px 0;
+            }
+
+            .youtube-heading {
+                font-size: 1.8rem;
+            }
+
+            .youtube-subtext {
+                font-size: 1rem;
+                padding: 0 10px;
+            }
+
+            .youtube-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 0 10px;
+            }
+
+            .youtube-thumbnail {
+                height: 180px;
+            }
+
+            .youtube-embed {
+                height: 180px;
+            }
+
+            .youtube-info {
+                padding: 15px;
+            }
+
+            .youtube-play-overlay {
+                width: 50px;
+                height: 50px;
+            }
+
+            .youtube-play-button {
+                border-left: 14px solid white;
+                border-top: 8px solid transparent;
+                border-bottom: 8px solid transparent;
+                margin-left: 3px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo-section">
+            <img src="SAAS LAUNCH.svg" alt="SAAS LAUNCH" />
+        </div>
+        
+        <header class="header">
+            
+            <h1 class="main-heading">
+                How to build a $12k+/mo<br>
+                SAAS Business In 8 Weeks<br>
+                <span style="color: #1a202c; font-size: 0.7em; font-weight: 300;">(i'll build the app and hand over my marketing playbook)</span>
+            </h1>
+            
+            <p class="sub-heading">
+                I work with you for FREE until you get paid, seriously.
+            </p>
+        </header>
+
+        <section class="video-section">
+            <div class="video-container">
+                <!-- Video Thumbnail with looping preview -->
+                <div class="video-thumbnail" id="videoThumbnail">
+                    <video autoplay muted loop preload="auto" id="thumbnailVideo">
+                        <source src="VSL SAAS.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="play-overlay">
+                        <div class="play-button"></div>
+                    </div>
+                </div>
+                
+                <!-- Full Video (hidden initially) -->
+                <div class="full-video" id="fullVideo">
+                    <video controls preload="metadata" id="mainVideo">
+                        <source src="VSL SAAS.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+        </section>
+
+        <section class="calendly-section">
+            <h2 class="calendly-heading">Book your strategy call</h2>
+            <p class="calendly-loading" id="calendlyLoading">Wait for calendar to load...</p>
+            
+            <div class="calendly-container">
+                <!-- Calendly inline widget begin -->
+                <div class="calendly-inline-widget" data-url="https://calendly.com/kalebrowland99/new-meeting?hide_gdpr_banner=1" style="min-width:320px;height:700px;"></div>
+                <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+                <!-- Calendly inline widget end -->
+            </div>
+        </section>
+
+        <section class="youtube-section">
+            <h2 class="youtube-heading">Expand your mind 🧠</h2>
+            
+            <div class="youtube-grid">
+                <div class="youtube-video" data-video-id="CLYVfsOLSsE">
+                    <div class="youtube-thumbnail">
+                        <iframe src="https://www.youtube.com/embed/CLYVfsOLSsE?autoplay=1&mute=1&loop=1&playlist=CLYVfsOLSsE&controls=0&showinfo=0&rel=0&modestbranding=1&start=0&end=10" 
+                                frameborder="0" 
+                                allow="autoplay; encrypted-media" 
+                                style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;">
+                        </iframe>
+                        <div class="youtube-play-overlay">
+                            <div class="youtube-play-button"></div>
+                        </div>
+                    </div>
+                    <div class="youtube-embed">
+                        <iframe src="" 
+                                title="The Secret to Scaling Your SaaS Business" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+
+                <div class="youtube-video" data-video-id="T7kUIEDowaY">
+                    <div class="youtube-thumbnail">
+                        <iframe src="https://www.youtube.com/embed/T7kUIEDowaY?autoplay=1&mute=1&loop=1&playlist=T7kUIEDowaY&controls=0&showinfo=0&rel=0&modestbranding=1&start=0&end=10" 
+                                frameborder="0" 
+                                allow="autoplay; encrypted-media" 
+                                style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;">
+                        </iframe>
+                        <div class="youtube-play-overlay">
+                            <div class="youtube-play-button"></div>
+                        </div>
+                    </div>
+                    <div class="youtube-embed">
+                        <iframe src="" 
+                                title="How I Built a $50k/Month SaaS in 6 Months" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+
+                <div class="youtube-video" data-video-id="L6_Udh7zJNg">
+                    <div class="youtube-thumbnail">
+                        <iframe src="https://www.youtube.com/embed/L6_Udh7zJNg?autoplay=1&mute=1&loop=1&playlist=L6_Udh7zJNg&controls=0&showinfo=0&rel=0&modestbranding=1&start=0&end=10" 
+                                frameborder="0" 
+                                allow="autoplay; encrypted-media" 
+                                style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;">
+                        </iframe>
+                        <div class="youtube-play-overlay">
+                            <div class="youtube-play-button"></div>
+                        </div>
+                    </div>
+                    <div class="youtube-embed">
+                        <iframe src="" 
+                                title="The SaaS Business Model That Made Me Rich" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+
+                <div class="youtube-video" data-video-id="WQemXW9lb58">
+                    <div class="youtube-thumbnail">
+                        <iframe src="https://www.youtube.com/embed/WQemXW9lb58?autoplay=1&mute=1&loop=1&playlist=WQemXW9lb58&controls=0&showinfo=0&rel=0&modestbranding=1&start=0&end=10" 
+                                frameborder="0" 
+                                allow="autoplay; encrypted-media" 
+                                style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;">
+                        </iframe>
+                        <div class="youtube-play-overlay">
+                            <div class="youtube-play-button"></div>
+                        </div>
+                    </div>
+                    <div class="youtube-embed">
+                        <iframe src="" 
+                                title="From Zero to $100k MRR: My SaaS Journey" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+
+                <div class="youtube-video" data-video-id="CvP0dx53-zw">
+                    <div class="youtube-thumbnail">
+                        <iframe src="https://www.youtube.com/embed/CvP0dx53-zw?autoplay=1&mute=1&loop=1&playlist=CvP0dx53-zw&controls=0&showinfo=0&rel=0&modestbranding=1&start=0&end=10" 
+                                frameborder="0" 
+                                allow="autoplay; encrypted-media" 
+                                style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;">
+                        </iframe>
+                        <div class="youtube-play-overlay">
+                            <div class="youtube-play-button"></div>
+                        </div>
+                    </div>
+                    <div class="youtube-embed">
+                        <iframe src="" 
+                                title="Building a SaaS Without Coding Skills" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+
+                <div class="youtube-video" data-video-id="ur6eF9GLZ8c">
+                    <div class="youtube-thumbnail">
+                        <iframe src="https://www.youtube.com/embed/ur6eF9GLZ8c?autoplay=1&mute=1&loop=1&playlist=ur6eF9GLZ8c&controls=0&showinfo=0&rel=0&modestbranding=1&start=0&end=10" 
+                                frameborder="0" 
+                                allow="autoplay; encrypted-media" 
+                                style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;">
+                        </iframe>
+                        <div class="youtube-play-overlay">
+                            <div class="youtube-play-button"></div>
+                        </div>
+                    </div>
+                    <div class="youtube-embed">
+                        <iframe src="" 
+                                title="How to Validate Your SaaS Idea Fast" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+
+                <div class="youtube-video" data-video-id="-BnV9OFofAM">
+                    <div class="youtube-thumbnail">
+                        <iframe src="https://www.youtube.com/embed/-BnV9OFofAM?autoplay=1&mute=1&loop=1&playlist=-BnV9OFofAM&controls=0&showinfo=0&rel=0&modestbranding=1&start=0&end=10" 
+                                frameborder="0" 
+                                allow="autoplay; encrypted-media" 
+                                style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;">
+                        </iframe>
+                        <div class="youtube-play-overlay">
+                            <div class="youtube-play-button"></div>
+                        </div>
+                    </div>
+                    <div class="youtube-embed">
+                        <iframe src="" 
+                                title="Building Your First SaaS Product" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+
+                <div class="youtube-video" data-video-id="wNvZ7m_abFE">
+                    <div class="youtube-thumbnail">
+                        <iframe src="https://www.youtube.com/embed/wNvZ7m_abFE?autoplay=1&mute=1&loop=1&playlist=wNvZ7m_abFE&controls=0&showinfo=0&rel=0&modestbranding=1&start=30&end=40" 
+                                frameborder="0" 
+                                allow="autoplay; encrypted-media" 
+                                style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;">
+                        </iframe>
+                        <div class="youtube-play-overlay">
+                            <div class="youtube-play-button"></div>
+                        </div>
+                    </div>
+                    <div class="youtube-embed">
+                        <iframe src="" 
+                                title="SaaS Marketing Strategies That Actually Work" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+
+                <div class="youtube-video" data-video-id="aE-Jb_lOvug">
+                    <div class="youtube-thumbnail">
+                        <iframe src="https://www.youtube.com/embed/aE-Jb_lOvug?autoplay=1&mute=1&loop=1&playlist=aE-Jb_lOvug&controls=0&showinfo=0&rel=0&modestbranding=1&start=0&end=10" 
+                                frameborder="0" 
+                                allow="autoplay; encrypted-media" 
+                                style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;">
+                        </iframe>
+                        <div class="youtube-play-overlay">
+                            <div class="youtube-play-button"></div>
+                        </div>
+                    </div>
+                    <div class="youtube-embed">
+                        <iframe src="" 
+                                title="YouTube Short" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="calendly-section">
+            <h2 class="calendly-heading">Book your strategy call</h2>
+            <p class="calendly-loading" id="calendlyLoading2">Wait for calendar to load...</p>
+            
+            <div class="calendly-container">
+                <!-- Calendly inline widget begin -->
+                <div class="calendly-inline-widget" data-url="https://calendly.com/kalebrowland99/new-meeting?hide_gdpr_banner=1" style="min-width:320px;height:700px;"></div>
+                <!-- Calendly inline widget end -->
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Add smooth scrolling for better UX
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Video thumbnail and full video functionality
+        const videoThumbnail = document.getElementById('videoThumbnail');
+        const fullVideo = document.getElementById('fullVideo');
+        const thumbnailVideo = document.getElementById('thumbnailVideo');
+        const mainVideo = document.getElementById('mainVideo');
+
+        // Handle thumbnail click to play full video
+        if (videoThumbnail && fullVideo) {
+            videoThumbnail.addEventListener('click', () => {
+                videoThumbnail.classList.add('hidden');
+                fullVideo.classList.add('active');
+                mainVideo.play();
+                
+                // Track VSL video play
+                if (typeof fbq !== 'undefined') {
+                    fbq('track', 'ViewContent', {
+                        content_name: 'VSL Video',
+                        content_category: 'Video'
+                    });
+                }
+            });
+        }
+
+        // Ensure thumbnail video loops properly for first 5 seconds
+        if (thumbnailVideo) {
+            thumbnailVideo.addEventListener('loadedmetadata', () => {
+                // Set the video to start from beginning
+                thumbnailVideo.currentTime = 0;
+            });
+            
+            thumbnailVideo.addEventListener('timeupdate', () => {
+                // Loop back to start after 5 seconds to create continuous preview
+                if (thumbnailVideo.currentTime >= 5) {
+                    thumbnailVideo.currentTime = 0;
+                }
+            });
+
+            // Ensure video starts playing
+            thumbnailVideo.addEventListener('canplay', () => {
+                thumbnailVideo.play().catch(e => {
+                    console.log('Autoplay prevented:', e);
+                });
+            });
+        }
+
+        // YouTube video functionality
+        const youtubeVideos = document.querySelectorAll('.youtube-video');
+        
+        youtubeVideos.forEach(video => {
+            const thumbnail = video.querySelector('.youtube-thumbnail');
+            const embed = video.querySelector('.youtube-embed');
+            const embedIframe = embed.querySelector('iframe');
+            const videoId = video.getAttribute('data-video-id');
+            
+            thumbnail.addEventListener('click', () => {
+                // Hide thumbnail and show embed
+                thumbnail.style.display = 'none';
+                embed.classList.add('active');
+                
+                // Set iframe source to autoplay the video with proper parameters
+                embedIframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1&controls=1&showinfo=1`;
+                
+                // Track YouTube video play
+                if (typeof fbq !== 'undefined') {
+                    fbq('track', 'ViewContent', {
+                        content_name: 'YouTube Video',
+                        content_category: 'Video',
+                        content_id: videoId
+                    });
+                }
+                
+                // Pause main VSL video if playing
+                if (mainVideo && !mainVideo.paused) {
+                    mainVideo.pause();
+                }
+                
+                // Pause thumbnail video if playing
+                if (thumbnailVideo && !thumbnailVideo.paused) {
+                    thumbnailVideo.pause();
+                }
+            });
+        });
+
+        // Video analytics (optional)
+        if (mainVideo) {
+            mainVideo.addEventListener('play', () => {
+                console.log('Full video started playing');
+                
+                // Pause all YouTube videos when main video plays
+                youtubeVideos.forEach(video => {
+                    const embedIframe = video.querySelector('.youtube-embed iframe');
+                    if (embedIframe && embedIframe.src) {
+                        // Reset iframe to stop YouTube video
+                        embedIframe.src = '';
+                        video.querySelector('.youtube-thumbnail').style.display = 'block';
+                        video.querySelector('.youtube-embed').classList.remove('active');
+                    }
+                });
+            });
+            
+            mainVideo.addEventListener('ended', () => {
+                console.log('Video finished playing');
+                // You could trigger a CTA or scroll to booking here
+            });
+        }
+
+        // Hide loading message when Calendly loads
+        function hideCalendlyLoading() {
+            const loadingMessage = document.getElementById('calendlyLoading');
+            if (loadingMessage) {
+                loadingMessage.classList.add('hidden');
+            }
+        }
+
+        // Hide loading message for second Calendly
+        function hideCalendlyLoading2() {
+            const loadingMessage = document.getElementById('calendlyLoading2');
+            if (loadingMessage) {
+                loadingMessage.classList.add('hidden');
+            }
+        }
+
+        // Listen for Calendly widget load
+        window.addEventListener('message', function(e) {
+            if (e.data.type && e.data.type === 'calendly.event_type_viewed') {
+                hideCalendlyLoading();
+                hideCalendlyLoading2();
+                // Force resize after load
+                setTimeout(forceCalendlyResize, 500);
+                
+                // Track Calendly view
+                if (typeof fbq !== 'undefined') {
+                    fbq('track', 'InitiateCheckout', {
+                        content_name: 'Strategy Call Booking',
+                        content_category: 'Calendly'
+                    });
+                }
+            }
+            
+            // Track Calendly booking completion
+            if (e.data.type && e.data.type === 'calendly.event_scheduled') {
+                if (typeof fbq !== 'undefined') {
+                    fbq('track', 'Purchase', {
+                        content_name: 'Strategy Call Booked',
+                        content_category: 'Calendly',
+                        value: 0,
+                        currency: 'USD'
+                    });
+                }
+            }
+        });
+
+        // Force Calendly to proper size
+        function forceCalendlyResize() {
+            const calendlyWidgets = document.querySelectorAll('.calendly-inline-widget');
+            
+            calendlyWidgets.forEach(calendlyWidget => {
+                const calendlyIframe = calendlyWidget.querySelector('iframe');
+                
+                if (calendlyWidget && calendlyIframe) {
+                    const targetHeight = Math.min(window.innerHeight - 200, 800);
+                    calendlyWidget.style.height = targetHeight + 'px';
+                    calendlyIframe.style.height = targetHeight + 'px';
+                    
+                    // Try to communicate with Calendly iframe
+                    try {
+                        calendlyIframe.contentWindow.postMessage({
+                            type: 'resize',
+                            height: targetHeight
+                        }, '*');
+                    } catch (e) {
+                        console.log('Cross-origin restriction, using CSS fallback');
+                    }
+                }
+            });
+        }
+
+        // Prevent auto-scroll behavior
+        document.addEventListener('DOMContentLoaded', function() {
+            // Disable automatic scrolling for Calendly widgets
+            const calendlyWidgets = document.querySelectorAll('.calendly-inline-widget');
+            calendlyWidgets.forEach(widget => {
+                widget.addEventListener('focus', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                });
+            });
+        });
+
+        // Fallback: Hide loading message and resize after 3 seconds
+        setTimeout(() => {
+            hideCalendlyLoading();
+            hideCalendlyLoading2();
+            forceCalendlyResize();
+        }, 3000);
+
+        // Resize on window resize
+        window.addEventListener('resize', forceCalendlyResize);
+    </script>
+</body>
+</html>

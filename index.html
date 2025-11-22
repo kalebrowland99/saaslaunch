@@ -960,6 +960,10 @@
         const thumbnailVideo = document.getElementById('thumbnailVideo');
         const mainVideo = document.getElementById('mainVideo');
 
+        // Video tracking flags to prevent duplicates
+        let vslVideoTracked = false;
+        let vslThumbnailTracked = false;
+
         // Handle thumbnail click to play full video
         if (videoThumbnail && fullVideo) {
             videoThumbnail.addEventListener('click', () => {
@@ -975,8 +979,9 @@
                             fullVideoPlayer.play();
                         }
                         
-                        // Track VSL video play
-                        if (typeof fbq !== 'undefined') {
+                        // Track VSL video play only once
+                        if (typeof fbq !== 'undefined' && !vslVideoTracked) {
+                            vslVideoTracked = true;
                             fbq('track', 'ViewContent', {
                                 content_name: 'VSL Video',
                                 content_category: 'Video'
@@ -1021,7 +1026,8 @@
                 
                 // Track video interactions
                 thumbnailPlayer.addEventListener('play', function() {
-                    if (typeof fbq !== 'undefined') {
+                    if (typeof fbq !== 'undefined' && !vslThumbnailTracked) {
+                        vslThumbnailTracked = true;
                         fbq('track', 'ViewContent', {
                             content_name: 'VSL Video Thumbnail',
                             content_category: 'Video'
@@ -1033,6 +1039,7 @@
 
         // YouTube video functionality
         const youtubeVideos = document.querySelectorAll('.youtube-video');
+        const youtubeTrackedVideos = new Set(); // Track which YouTube videos have been tracked
         
         youtubeVideos.forEach(video => {
             const thumbnail = video.querySelector('.youtube-thumbnail');
@@ -1048,8 +1055,9 @@
                 // Set iframe source to autoplay the video with proper parameters
                 embedIframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1&controls=1&showinfo=1`;
                 
-                // Track YouTube video play
-                if (typeof fbq !== 'undefined') {
+                // Track YouTube video play only once per video
+                if (typeof fbq !== 'undefined' && !youtubeTrackedVideos.has(videoId)) {
+                    youtubeTrackedVideos.add(videoId);
                     fbq('track', 'ViewContent', {
                         content_name: 'YouTube Video',
                         content_category: 'Video',
@@ -1150,6 +1158,10 @@
             }
         }
 
+        // Tracking flags to prevent duplicate events
+        let calendlyViewTracked = false;
+        let calendlyBookingTracked = false;
+
         // Listen for Calendly widget load
         window.addEventListener('message', function(e) {
             if (e.data.type && e.data.type === 'calendly.event_type_viewed') {
@@ -1158,8 +1170,9 @@
                 // Force resize after load
                 setTimeout(forceCalendlyResize, 500);
                 
-                // Track Calendly view
-                if (typeof fbq !== 'undefined') {
+                // Track Calendly view only once
+                if (typeof fbq !== 'undefined' && !calendlyViewTracked) {
+                    calendlyViewTracked = true;
                     fbq('track', 'InitiateCheckout', {
                         content_name: 'Strategy Call Booking',
                         content_category: 'Calendly'
@@ -1167,9 +1180,10 @@
                 }
             }
             
-            // Track Calendly booking completion
+            // Track Calendly booking completion only once
             if (e.data.type && e.data.type === 'calendly.event_scheduled') {
-                if (typeof fbq !== 'undefined') {
+                if (typeof fbq !== 'undefined' && !calendlyBookingTracked) {
+                    calendlyBookingTracked = true;
                     fbq('track', 'Purchase', {
                         content_name: 'Strategy Call Booked',
                         content_category: 'Calendly',

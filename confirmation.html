@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Call Has Been Booked</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="SAAS LAUNCH.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzI1NjNlYiIvPgo8cGF0aCBkPSJNMTYgOEwxOSAxNEgxM0wxNiA4WiIgZmlsbD0id2hpdGUiLz4KPHA+dGggZD0iTTE2IDI0TDEzIDE4SDE5TDE2IDI0WiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+">
+    <link rel="apple-touch-icon" sizes="180x180" href="SAAS LAUNCH.svg">
+
+    <!-- Meta Pixel Code -->
+    <script>
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '2243367596132382');
+        fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+        src="https://www.facebook.com/tr?id=2243367596132382&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --accent: #00d46a;
+            --accent-2: #53b3ff;
+            --dark: #0b1224;
+            --muted: #6b7280;
+            --surface: rgba(255, 255, 255, 0.9);
+            --border: rgba(255, 255, 255, 0.18);
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #0f172a;
+            line-height: 1.6;
+            background: radial-gradient(circle at 20% 20%, rgba(83, 179, 255, 0.15), transparent 28%),
+                        radial-gradient(circle at 80% 0%, rgba(0, 212, 106, 0.18), transparent 30%),
+                        #0b1224;
+            padding: 0;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        .wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+        }
+
+        .brand-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+            border: 1px solid rgba(255,255,255,0.08);
+            backdrop-filter: blur(8px);
+            border-radius: 14px;
+            padding: 14px 18px;
+            color: #e5e7eb;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .brand img {
+            height: 42px;
+            width: auto;
+            filter: drop-shadow(0 8px 16px rgba(0,0,0,0.25));
+        }
+
+        .brand-tag {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #cbd5e1;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .page-card {
+            margin-top: 28px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 32px 28px;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.22);
+            backdrop-filter: blur(10px);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        header h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            font-weight: 900;
+            line-height: 1.15;
+            color: #0f172a;
+        }
+
+        header h1 .accent {
+            color: var(--accent);
+        }
+
+        .notice {
+            margin-top: 10px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid rgba(15, 23, 42, 0.12);
+            margin: 24px 0 32px;
+        }
+
+        .step {
+            margin-bottom: 56px;
+        }
+
+        .step-title {
+            text-align: center;
+            font-size: clamp(22px, 4vw, 30px);
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+
+        .step-title .label {
+            text-decoration: none;
+            color: var(--accent-2);
+        }
+
+        .step-subtitle {
+            text-align: center;
+            font-size: clamp(18px, 3.4vw, 24px);
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: #1f2937;
+        }
+
+        .video-frame {
+            position: relative;
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #000;
+            aspect-ratio: 16 / 9;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+
+        .video-frame::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(135deg, rgba(0,212,106,0.12), rgba(83,179,255,0.12));
+        }
+
+        .video-frame iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .instruction {
+            text-align: center;
+            font-size: 17px;
+            margin: 18px 0 30px;
+            color: #1f2937;
+        }
+
+        .confirm-card {
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 22px 20px;
+            box-shadow: 0 16px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        .confirmation-images {
+            display: grid;
+            gap: 18px;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            margin-top: 18px;
+        }
+
+        .confirm-img {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 16px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        .confirm-img img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .confirm-img .caption {
+            padding: 12px 14px 14px;
+            font-weight: 700;
+            color: #0f172a;
+            text-align: center;
+        }
+
+        .cta-wrap {
+            text-align: center;
+            margin-top: 36px;
+        }
+
+        .cta {
+            display: inline-block;
+            background: linear-gradient(135deg, #00d46a, #53b3ff);
+            color: #fff;
+            padding: 15px 26px;
+            border-radius: 12px;
+            font-weight: 800;
+            text-decoration: none;
+            letter-spacing: 0.4px;
+            box-shadow: 0 16px 30px rgba(0, 212, 106, 0.25);
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+        }
+
+        .cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 24px 40px rgba(83, 179, 255, 0.28);
+        }
+
+        .footnote {
+            margin-top: 36px;
+            font-size: 13px;
+            color: var(--muted);
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 640px) {
+            .wrapper {
+                padding: 24px 14px 56px;
+            }
+
+            .brand-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .page-card {
+                padding: 24px 18px;
+            }
+
+            .step {
+                margin-bottom: 42px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="brand-bar">
+            <div class="brand">
+                <img src="SAAS LAUNCH.svg" alt="SAAS LAUNCH logo">
+                <span>SAAS LAUNCH</span>
+            </div>
+            <div class="brand-tag">Call confirmation</div>
+        </div>
+
+        <div class="page-card">
+            <header>
+                <h1><span class="accent">Congrats!</span> Your Call Has Been Booked.</h1>
+                <p class="notice">IMPORTANT: Complete The 2 Steps Below Now. If You Don't, We'll Be Forced To Cancel Your Call And Give Your Slot To Someone Else.</p>
+            </header>
+
+            <hr class="divider" aria-hidden="true">
+
+            <section class="step" aria-labelledby="step-1">
+                <h2 class="step-title" id="step-1"><span class="label">Step 1:</span> Watch The Video Below</h2>
+                <p class="step-subtitle">Learn The Revolutionary Method To Starting A Successful eCommerce Brand in 2025</p>
+                <div class="video-frame" role="presentation">
+                    <iframe src="https://www.youtube.com/embed/CLYVfsOLSsE" title="Lean Ecom Brand" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </section>
+
+            <hr class="divider" aria-hidden="true">
+
+            <section class="step" aria-labelledby="step-2">
+                <h2 class="step-title" id="step-2"><span class="label">Step 2:</span> Confirm Your Call</h2>
+                <p class="instruction">
+                    Confirm your call by replying "Yes" to our text or email <strong>and</strong> selecting "Yes" in the email calendar invitation.<br>
+                    Check your spam folder if you don't see it. Click "I know the sender" and "Yes" for the invite.
+                </p>
+
+                <div class="confirm-card">
+                    <div class="confirmation-images">
+                        <div class="confirm-img">
+                            <img src="Click-Report-as-not-spam-.png" alt="Click Report as not spam">
+                            <div class="caption">Step 1: Click "Report as not spam"</div>
+                        </div>
+                        <div class="confirm-img">
+                            <img src="Add-a-heading.png" alt="Then click Yes">
+                            <div class="caption">Step 2: Then click "Yes"</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-wrap">
+                    <a class="cta" href="https://www.ecommercescalingsecrets.com/success-stories" target="_blank" rel="noopener noreferrer">
+                        Click Here To See Hundreds of Success Stories
+                    </a>
+                </div>
+            </section>
+
+            <div class="footnote">
+                <p>©2025 ecommercescalingsecrets.com. All Rights Reserved.</p>
+                <p>Data Protection · Earnings Disclaimer · Privacy Policy · Terms And Conditions · GDPR Main website</p>
+                <p>This site is not a part of the Facebook™ website or Facebook™ Inc. Additionally, this site is NOT endorsed by Facebook™ in any way. Facebook™ is a trademark of Facebook™ Inc.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
